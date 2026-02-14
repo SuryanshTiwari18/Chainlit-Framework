@@ -1,0 +1,18 @@
+Cyhainlit UI --------> Chainlit Backend --------> Use case logic
+            websocket
+Chain lit event life cycle
+
+3 decorator
+->onStart -> Chat initiation
+->onMessage -> every time when user sends message
+->onStop -> optional
+
+@cl.on_chat_start
+async def start():
+    await cl.Message("Hello, I am your AI Assistant").send()
+
+@cl.on_message
+async def main(message:cl.Message):
+    user_input = message.content
+    reply = f"You said: {user_input}"
+    await cl.Message(reply).send()
